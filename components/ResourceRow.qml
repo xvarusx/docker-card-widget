@@ -10,10 +10,11 @@ import "."
 // Uses StatusDot and ActionButton internally.
 Item {
     id: root
+    property var theme
     property var resource: null
     property string tab: "containers"
     property bool readOnly: false
-    property int rowHeight: Theme.spacingLg * 5
+    property int rowHeight: root.theme.spacingLg * 5
     signal action(string action, string targetId)
 
     readonly property bool isContainer: tab === "containers"
@@ -61,6 +62,7 @@ Item {
     // Status dot (left)
     StatusDot {
         id: rowDot
+        theme: root.theme
         state: isStack ? rState : rState
         label: isStack ? (rName + " " + stackAggregateLabel)
                 : isContainer ? (rName + " " + rStatusText)
@@ -76,21 +78,21 @@ Item {
         anchors.right: actions.x > 0 ? actions.left : parent.right
         anchors.verticalCenter: parent.verticalCenter
         readonly property real bandWidth: (actions.x > 0 ? actions.left : parent.width)
-                                         - rowDot.right - Theme.spacingSm
+                                         - rowDot.right - root.theme.spacingSm
 
         Row {
             id: textRow
             anchors.fill: parent
-            spacing: Theme.spacingXs
+            spacing: root.theme.spacingXs
             // Per-tab text fields; each elides right within its equal share of the band.
             Repeater {
                 model: root.isStack ? stackFields : (root.isReadOnlyTab ? readOnlyFields : containerFields)
                 delegate: Text {
                     text: modelData
                     elide: Text.ElideRight
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeBody
-                    color: errorVisible && index === model.count - 1 ? Theme.urgent : Theme.foreground
+                    font.family: root.theme.fontFamily
+                    font.pixelSize: root.theme.fontSizeBody
+                    color: errorVisible && index === model.count - 1 ? root.theme.urgent : root.theme.foreground
                     width: textBand.bandWidth / Math.max(1, model.count)
                     verticalAlignment: Text.AlignVCenter
                 }
@@ -118,9 +120,9 @@ Item {
         id: errorText
         text: rActionError
         elide: Text.ElideRight
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSizeCaption
-        color: Theme.urgent
+        font.family: root.theme.fontFamily
+        font.pixelSize: root.theme.fontSizeCaption
+        color: root.theme.urgent
         visible: errorVisible
         anchors.right: actions.x > 0 ? actions.left : parent.right
         anchors.verticalCenter: parent.verticalCenter
@@ -132,7 +134,7 @@ Item {
         id: actions
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        spacing: Theme.spacingXs
+        spacing: root.theme.spacingXs
         visible: !root.isReadOnlyTab
         width: (function() {
             if (root.isReadOnlyTab) return 0;
@@ -142,7 +144,7 @@ Item {
                 if (rStartAllowed) n += 1;
                 if (rStopAllowed) n += 1;
             }
-            return n * (Theme.spacingLg * 2) + Math.max(0, n - 1) * Theme.spacingXs;
+            return n * (root.theme.spacingLg * 2) + Math.max(0, n - 1) * root.theme.spacingXs;
         })()
 
         // Container: single action button driven by availableAction.
@@ -182,7 +184,7 @@ Item {
     Rectangle {
         id: hoverFill
         anchors.fill: parent
-        color: hovered ? Theme.accent : "transparent"
+        color: hovered ? root.theme.accent : "transparent"
         opacity: hovered ? 0.06 : 0
         layer.enabled: true
         Behavior on opacity { PropertyAnimation { duration: 120 } }
