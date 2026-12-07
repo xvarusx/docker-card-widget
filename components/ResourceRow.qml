@@ -11,7 +11,6 @@ import "."
 Item {
     id: root
     property var theme
-    property var theme
     property var resource: null
     property string tab: "containers"
     property bool readOnly: false
@@ -63,7 +62,6 @@ Item {
     // Status dot (left)
     StatusDot {
         id: rowDot
-        theme: root.theme
         theme: root.theme
         state: isStack ? rState : rState
         label: isStack ? (rName + " " + stackAggregateLabel)
