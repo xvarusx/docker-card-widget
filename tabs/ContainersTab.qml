@@ -87,6 +87,7 @@ Item {
 
         SearchField {
             id: search
+            theme: root.theme
             width: parent.width
             enabled: model.count > 0
             placeholder: "Filter containers…"
@@ -111,6 +112,7 @@ Item {
                 anchors.fill: parent
                 model: filteredModel
                 delegate: ResourceRow {
+                    theme: root.theme
                     width: list.width
                     tab: "containers"
                     readOnly: false
@@ -128,6 +130,7 @@ Item {
 
         EmptyState {
             id: empty
+            theme: root.theme
             anchors.fill: listBg
             tab: "containers"
             query: root.query
@@ -137,6 +140,7 @@ Item {
 
         EmptyState {
             id: noMatch
+            theme: root.theme
             anchors.fill: listBg
             tab: "containers"
             query: root.query
