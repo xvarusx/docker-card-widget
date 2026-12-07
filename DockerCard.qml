@@ -23,7 +23,6 @@ PanelWindow {
     WlrLayershell.exclusiveZone: 0
     focusable: false
     color: "transparent"
-    color: "transparent"
 
     width: settings.cardWidth
     height: settings.cardHeight
@@ -129,7 +128,6 @@ PanelWindow {
             TabBar {
                 id: tabBar
                 theme: cardWindow.theme
-                theme: cardWindow.theme
                 width: parent.width
                 height: theme.spacingXl * 5
                 onTabChanged: { cardWindow._currentTabInternal = tab }
@@ -159,8 +157,6 @@ PanelWindow {
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Stacks"
                     onCountChanged: { tabBar.setTabCount("Stacks", count) }
-                    theme: theme
-                    dockerService: dockerService
                 }
                 ImagesTab {
                     id: imagesTab
