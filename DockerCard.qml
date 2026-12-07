@@ -137,7 +137,6 @@ PanelWindow {
             ErrorBanner {
                 id: errorBanner
                 theme: cardWindow.theme
-                theme: cardWindow.theme
                 width: parent.width
                 visible: dockerService.availability === "error"
                            && dockerService.availabilityError !== null
@@ -165,8 +164,6 @@ PanelWindow {
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Images"
                     onCountChanged: { tabBar.setTabCount("Images", count) }
-                    theme: theme
-                    dockerService: dockerService
                 }
                 ContainersTab {
                     id: containersTab
@@ -175,8 +172,6 @@ PanelWindow {
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Containers"
                     onCountChanged: { tabBar.setTabCount("Containers", count) }
-                    theme: theme
-                    dockerService: dockerService
                 }
                 NetworksTab {
                     id: networksTab
@@ -185,8 +180,6 @@ PanelWindow {
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Networks"
                     onCountChanged: { tabBar.setTabCount("Networks", count) }
-                    theme: theme
-                    dockerService: dockerService
                 }
                 VolumesTab {
                     id: volumesTab
@@ -195,8 +188,6 @@ PanelWindow {
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Volumes"
                     onCountChanged: { tabBar.setTabCount("Volumes", count) }
-                    theme: theme
-                    dockerService: dockerService
                 }
             }
 
