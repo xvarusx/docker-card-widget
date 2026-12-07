@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import services
+import "../services"
 
 // EmptyState — per-tab empty and no-match copy.
 // tab: stacks|containers|images|networks|volumes   query: string   visibleCount: int
