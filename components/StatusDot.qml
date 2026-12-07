@@ -7,9 +7,10 @@ import "../services"
 //        | stack aggregate: running | stopped | partial
 Item {
     id: root
+    property var theme
     property string state: "unknown"
     property string label: ""
-    property int dotSize: Theme.spacingMd
+    property int dotSize: root.theme.spacingMd
 
     readonly property bool isRunning: state === "running"
     readonly property bool isStopped: state === "created" || state === "exited"
@@ -28,15 +29,15 @@ Item {
         width: root.dotSize
         height: root.dotSize
         radius: root.dotSize / 2
-        color: root.isRunning ? Theme.startColor
+        color: root.isRunning ? root.theme.startColor
                 : root.isStopped ? "transparent"
-                : root.isPaused ? Theme.warning
-                : root.isDead ? Theme.urgent
-                : root.isRemoving ? Theme.muted
-                : root.isRestarting ? Theme.accent
-                : Theme.muted
-        border.color: root.isStopped ? Theme.muted : color
-        border.width: root.isStopped ? Theme.spacingXs / 2 : 0
+                : root.isPaused ? root.theme.warning
+                : root.isDead ? root.theme.urgent
+                : root.isRemoving ? root.theme.muted
+                : root.isRestarting ? root.theme.accent
+                : root.theme.muted
+        border.color: root.isStopped ? root.theme.muted : color
+        border.width: root.isStopped ? root.theme.spacingXs / 2 : 0
         anchors.centerIn: parent
 
         // Restarting: spinning arc cue around the dot (shape + motion).
@@ -55,7 +56,7 @@ Item {
                 width: root.dotSize / 5
                 height: root.dotSize * 0.6
                 radius: root.dotSize / 10
-                color: Theme.accent
+                color: root.theme.accent
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
             }
@@ -72,7 +73,7 @@ Item {
                 width: root.dotSize / 6
                 height: root.dotSize
                 radius: root.dotSize / 12
-                color: Theme.urgent
+                color: root.theme.urgent
                 anchors.centerIn: parent
                 rotation: 45
             }
@@ -80,7 +81,7 @@ Item {
                 width: root.dotSize / 6
                 height: root.dotSize
                 radius: root.dotSize / 12
-                color: Theme.urgent
+                color: root.theme.urgent
                 anchors.centerIn: parent
                 rotation: -45
             }
@@ -97,7 +98,7 @@ Item {
                 width: parent.width
                 height: parent.height
                 radius: parent.height / 2
-                color: Theme.muted
+                color: root.theme.muted
                 anchors.centerIn: parent
             }
         }
@@ -115,7 +116,7 @@ Item {
             Rectangle {
                 width: root.dotSize
                 height: root.dotSize / 2
-                color: Theme.muted
+                color: root.theme.muted
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
             }
