@@ -1,5 +1,5 @@
 import QtQuick
-import services
+import "../services"
 
 // VolumesTab: US4 — read-only volume inventory. No action controls (FR-013).
 Item {
