@@ -23,6 +23,7 @@ PanelWindow {
     WlrLayershell.exclusiveZone: 0
     focusable: false
     color: "transparent"
+    color: "transparent"
 
     width: settings.cardWidth
     height: settings.cardHeight
@@ -128,6 +129,7 @@ PanelWindow {
             TabBar {
                 id: tabBar
                 theme: cardWindow.theme
+                theme: cardWindow.theme
                 width: parent.width
                 height: theme.spacingXl * 5
                 onTabChanged: { cardWindow._currentTabInternal = tab }
@@ -136,6 +138,7 @@ PanelWindow {
             // Generic error banner above intact tab content (FR-036).
             ErrorBanner {
                 id: errorBanner
+                theme: cardWindow.theme
                 theme: cardWindow.theme
                 width: parent.width
                 visible: dockerService.availability === "error"
@@ -151,6 +154,8 @@ PanelWindow {
 
                 StacksTab {
                     id: stacksTab
+                    theme: cardWindow.theme
+                    dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Stacks"
                     onCountChanged: { tabBar.setTabCount("Stacks", count) }
@@ -159,6 +164,8 @@ PanelWindow {
                 }
                 ImagesTab {
                     id: imagesTab
+                    theme: cardWindow.theme
+                    dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Images"
                     onCountChanged: { tabBar.setTabCount("Images", count) }
@@ -167,6 +174,8 @@ PanelWindow {
                 }
                 ContainersTab {
                     id: containersTab
+                    theme: cardWindow.theme
+                    dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Containers"
                     onCountChanged: { tabBar.setTabCount("Containers", count) }
@@ -175,6 +184,8 @@ PanelWindow {
                 }
                 NetworksTab {
                     id: networksTab
+                    theme: cardWindow.theme
+                    dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Networks"
                     onCountChanged: { tabBar.setTabCount("Networks", count) }
@@ -183,6 +194,8 @@ PanelWindow {
                 }
                 VolumesTab {
                     id: volumesTab
+                    theme: cardWindow.theme
+                    dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Volumes"
                     onCountChanged: { tabBar.setTabCount("Volumes", count) }
