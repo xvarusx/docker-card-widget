@@ -22,7 +22,7 @@ QtObject {
     property real lastRefreshAt: 0
 
     // Public signals
-    signal availabilityChanged(string state, string message)
+    signal availabilityStateChanged(string state, string message)
     signal refreshed(string tab)
     signal actionStateChanged(string targetId, string state)
     signal actionFailed(string targetId, string message)
@@ -332,7 +332,7 @@ QtObject {
         availability = nextState;
         availabilityError = errObj || null;
         if (changed) {
-            availabilityChanged(nextState, errObj ? errObj.message : "");
+            availabilityStateChanged(nextState, errObj ? errObj.message : "");
         }
     }
 
