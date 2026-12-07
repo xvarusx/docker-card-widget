@@ -1,5 +1,6 @@
 import QtQuick
 import "../services"
+import "../components"
 
 // ContainersTab: US1 — start/stop a single container.
 // Reads DockerService.containers model; row controls driven by Container.availableAction (FR-006).
