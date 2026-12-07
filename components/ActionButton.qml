@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import services
+import "../services"
 
 // ActionButton — start (green play triangle) / stop (red square) control.
 // action: "start" | "stop" | "none"   pending: bool   triggered() signal   accessibleName: string
