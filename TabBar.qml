@@ -7,6 +7,7 @@ import "services"
 // tabCounts: variant map of tab -> visible count
 Item {
     id: root
+    property var theme
     readonly property string currentTab: "Stacks"
     property string _currentTabInternal: "Stacks"
     signal tabChanged(string tab)
@@ -14,8 +15,8 @@ Item {
 
     readonly property var tabOrder: ["Stacks", "Images", "Containers", "Networks", "Volumes"]
 
-    property int tabHeight: Theme.spacingXl * 5
-    property int spacing: Theme.spacingXs
+    property int tabHeight: root.theme.spacingXl * 5
+    property int spacing: root.theme.spacingXs
 
     Row {
         id: tabRow
@@ -26,9 +27,9 @@ Item {
             model: root.tabOrder
             delegate: Rectangle {
                 id: tabBtn
-                radius: Theme.radius
-                color: (root._currentTabInternal === modelData) ? Theme.surface : "transparent"
-                border.color: (root._currentTabInternal === modelData) ? Theme.accent : Theme.border
+                radius: root.theme.radius
+                color: (root._currentTabInternal === modelData) ? root.theme.surface : "transparent"
+                border.color: (root._currentTabInternal === modelData) ? root.theme.accent : root.theme.border
                 border.width: (root._currentTabInternal === modelData) ? 2 : 1
                 height: root.tabHeight
                 width: parent.width / root.tabOrder.length
@@ -36,20 +37,20 @@ Item {
 
                 Column {
                     anchors.centerIn: parent
-                    spacing: Theme.spacingXs
+                    spacing: root.theme.spacingXs
 
                     Text {
                         text: modelData
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeCaption
-                        color: (root._currentTabInternal === modelData) ? Theme.foreground : Theme.muted
+                        font.family: root.theme.fontFamily
+                        font.pixelSize: root.theme.fontSizeCaption
+                        color: (root._currentTabInternal === modelData) ? root.theme.foreground : root.theme.muted
                         elide: Text.ElideRight
                     }
                     Text {
                         text: root.tabCounts[modelData] !== undefined ? String(root.tabCounts[modelData]) : "0"
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeCaption
-                        color: (root._currentTabInternal === modelData) ? Theme.accent : Theme.muted
+                        font.family: root.theme.fontFamily
+                        font.pixelSize: root.theme.fontSizeCaption
+                        color: (root._currentTabInternal === modelData) ? root.theme.accent : root.theme.muted
                         elide: Text.ElideRight
                     }
                 }
@@ -73,9 +74,9 @@ Item {
                 Rectangle {
                     id: focusRing
                     anchors.fill: parent
-                    anchors.margins: -Theme.spacingXs
-                    radius: Theme.radius + Theme.spacingXs
-                    border.color: (root._currentTabInternal === modelData && root._keyboardFocused) ? Theme.accent : "transparent"
+                    anchors.margins: -root.theme.spacingXs
+                    radius: root.theme.radius + root.theme.spacingXs
+                    border.color: (root._currentTabInternal === modelData && root._keyboardFocused) ? root.theme.accent : "transparent"
                     border.width: 2
                     color: "transparent"
                 }
