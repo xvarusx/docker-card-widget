@@ -36,7 +36,10 @@ Item {
         root.countChanged(filteredModel.count)
     }
 
-    Component.onCompleted: rebuild()
+    Component.onCompleted: {
+        rebuild()
+        root.tabActivated()
+    }
     Connections {
         target: model
         function onCountChanged() { root.rebuild() }
@@ -100,5 +103,4 @@ Item {
         }
     }
 
-    Component.onCompleted: root.tabActivated()
 }
