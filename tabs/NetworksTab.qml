@@ -1,5 +1,5 @@
 import QtQuick
-import services
+import "../services"
 
 // NetworksTab: US4 — read-only network inventory. No action controls (FR-012).
 Item {
