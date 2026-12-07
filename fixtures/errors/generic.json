@@ -1,0 +1,5 @@
+{
+  "exitCode": 1,
+  "operation": "containers",
+  "stderr": "Error response from daemon: unexpected TLS handshake failure on local context"
+}

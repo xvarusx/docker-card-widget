@@ -1,0 +1,5 @@
+{
+  "exitCode": 1,
+  "operation": "docker info",
+  "stderr": "permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock"
+}

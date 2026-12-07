@@ -1,0 +1,74 @@
+[
+  {
+    "Id": "c1a2b3c4d5e60000000000000000000000000000000000000000000000000001",
+    "Image": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "Config": {
+      "Labels": {
+        "com.docker.compose.project": "acme-stack",
+        "com.docker.compose.service": "api"
+      }
+    },
+    "State": {
+      "Status": "running",
+      "StartedAt": "2026-12-07T16:45:00Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "ExitCode": 0
+    },
+    "Mounts": [],
+    "NetworkSettings": { "Networks": { "app-net": {} } }
+  },
+  {
+    "Id": "d2b3c4d5e6f70000000000000000000000000000000000000000000000000002",
+    "Image": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "Config": {
+      "Labels": {
+        "com.docker.compose.project": "acme-stack",
+        "com.docker.compose.service": "worker"
+      }
+    },
+    "State": {
+      "Status": "exited",
+      "StartedAt": "2026-12-07T15:00:00Z",
+      "FinishedAt": "2026-12-07T18:31:00Z",
+      "ExitCode": 0
+    },
+    "Mounts": [ { "Type": "volume", "Name": "acme-queue-data" } ],
+    "NetworkSettings": { "Networks": { "app-net": {} } }
+  },
+  {
+    "Id": "e3c4d5e6f7a80000000000000000000000000000000000000000000000000003",
+    "Image": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "Config": {
+      "Labels": {
+        "com.docker.compose.project": "acme-stack",
+        "com.docker.compose.service": "db"
+      }
+    },
+    "State": {
+      "Status": "running",
+      "StartedAt": "2026-12-07T16:45:00Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "ExitCode": 0
+    },
+    "Mounts": [ { "Type": "volume", "Name": "pg-data" } ],
+    "NetworkSettings": { "Networks": { "app-net": {} } }
+  },
+  {
+    "Id": "f4d5e6f7a8b90000000000000000000000000000000000000000000000000004",
+    "Image": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "Config": {
+      "Labels": {
+        "com.docker.compose.project": "cache-stack",
+        "com.docker.compose.service": "redis"
+      }
+    },
+    "State": {
+      "Status": "paused",
+      "StartedAt": "2026-12-07T18:05:00Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "ExitCode": 0
+    },
+    "Mounts": [],
+    "NetworkSettings": { "Networks": { "cache-net": {} } }
+  }
+]

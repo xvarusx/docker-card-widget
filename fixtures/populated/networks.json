@@ -1,0 +1,4 @@
+{"ID":"net111111111","Name":"app-net","Driver":"bridge","Scope":"local"}
+{"ID":"net222222222","Name":"cache-net","Driver":"bridge","Scope":"local"}
+{"ID":"net333333333","Name":"unused-net","Driver":"bridge","Scope":"local"}
+{"ID":"net000000000","Name":"bridge","Driver":"bridge","Scope":"local"}

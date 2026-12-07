@@ -1,0 +1,6 @@
+{
+  "delayMs": 3500,
+  "failIds": [],
+  "timeoutIds": [],
+  "exitImmediatelyIds": ["b6f7a8b9c0d1"]
+}

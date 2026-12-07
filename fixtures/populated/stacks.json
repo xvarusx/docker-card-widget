@@ -1,0 +1,12 @@
+[
+  {
+    "Name": "acme-stack",
+    "Status": "running(2), exited(1)",
+    "ConfigFiles": "/srv/compose/acme-stack/compose.yml"
+  },
+  {
+    "Name": "cache-stack",
+    "Status": "paused(1)",
+    "ConfigFiles": ""
+  }
+]

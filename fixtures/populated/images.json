@@ -1,0 +1,5 @@
+{"ID":"111111111111","Repository":"ghcr.io/acme/web-api","Tag":"1.4.2","Size":"184MB","CreatedAt":"2026-12-01 10:15:00 +0100 CET","Containers":"1"}
+{"ID":"222222222222","Repository":"ghcr.io/acme/worker","Tag":"1.4.2","Size":"162MB","CreatedAt":"2026-12-01 10:16:00 +0100 CET","Containers":"1"}
+{"ID":"333333333333","Repository":"postgres","Tag":"17-alpine","Size":"248MB","CreatedAt":"2026-11-20 08:00:00 +0100 CET","Containers":"1"}
+{"ID":"444444444444","Repository":"redis","Tag":"7-alpine","Size":"41MB","CreatedAt":"2026-11-18 14:22:00 +0100 CET","Containers":"1"}
+{"ID":"555555555555","Repository":"<none>","Tag":"<none>","Size":"92MB","CreatedAt":"2026-11-10 09:00:00 +0100 CET","Containers":"0"}

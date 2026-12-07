@@ -1,0 +1,8 @@
+{"ID":"c1a2b3c4d5e6","Names":"web-api","Image":"ghcr.io/acme/web-api:1.4.2","State":"running","Status":"Up 2 hours (healthy)","RunningFor":"2 hours ago","Ports":"0.0.0.0:8080->80/tcp, 0.0.0.0:8443->443/tcp, 127.0.0.1:9090->9090/tcp, 127.0.0.1:9100->9100/tcp","Networks":"app-net"}
+{"ID":"d2b3c4d5e6f7","Names":"worker-queue","Image":"ghcr.io/acme/worker:1.4.2","State":"exited","Status":"Exited (0) 14 minutes ago","RunningFor":"3 days ago","Ports":"","Networks":"app-net"}
+{"ID":"e3c4d5e6f7a8","Names":"postgres-db","Image":"postgres:17-alpine","State":"running","Status":"Up 2 hours","RunningFor":"2 hours ago","Ports":"127.0.0.1:5432->5432/tcp","Networks":"app-net"}
+{"ID":"f4d5e6f7a8b9","Names":"redis-cache","Image":"redis:7-alpine","State":"paused","Status":"Up 40 minutes (Paused)","RunningFor":"40 minutes ago","Ports":"127.0.0.1:6379->6379/tcp","Networks":"cache-net"}
+{"ID":"a5e6f7a8b9c0","Names":"cron-sync","Image":"alpine:3.21","State":"restarting","Status":"Restarting (1) 5 seconds ago","RunningFor":"10 minutes ago","Ports":"","Networks":"bridge"}
+{"ID":"b6f7a8b9c0d1","Names":"init-seed","Image":"busybox:1.37","State":"created","Status":"Created","RunningFor":"1 hour ago","Ports":"","Networks":"bridge"}
+{"ID":"c7a8b9c0d1e2","Names":"legacy-importer","Image":"ubuntu:24.04","State":"dead","Status":"Dead","RunningFor":"5 days ago","Ports":"","Networks":"bridge"}
+{"ID":"d8b9c0d1e2f3","Names":"ephemeral-runner","Image":"node:22-alpine","State":"removing","Status":"Removal In Progress","RunningFor":"2 minutes ago","Ports":"","Networks":"bridge"}
