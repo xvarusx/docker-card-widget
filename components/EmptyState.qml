@@ -8,6 +8,7 @@ import "../services"
 // Filter matches nothing: distinct "No matching <tab>" copy. Search remains visible.
 Item {
     id: root
+    property var theme
     property string tab: "containers"
     property string query: ""
     property int visibleCount: 0
@@ -39,16 +40,16 @@ Item {
 
     readonly property string displayText: filtered ? noMatchLabel : emptyLabel
 
-    implicitWidth: Theme.spacingLg * 12
-    implicitHeight: Theme.spacingLg * 6
+    implicitWidth: root.theme.spacingLg * 12
+    implicitHeight: root.theme.spacingLg * 6
 
     Text {
         id: emptyText
         text: root.displayText
         elide: Text.ElideRight
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSizeBody
-        color: Theme.muted
+        font.family: root.theme.fontFamily
+        font.pixelSize: root.theme.fontSizeBody
+        color: root.theme.muted
         anchors.centerIn: parent
         visible: root.show
     }
