@@ -8,7 +8,6 @@ import "services"
 Item {
     id: root
     property var theme
-    property var theme
     readonly property string currentTab: "Stacks"
     property string _currentTabInternal: "Stacks"
     signal tabChanged(string tab)
