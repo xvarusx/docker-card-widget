@@ -11,7 +11,7 @@ Item {
     property var error: null
     signal retry
 
-    readonly property bool visible: error !== null && error.retryAvailable !== false
+    readonly property bool hasVisibleError: error !== null && error.retryAvailable !== false
 
     implicitWidth: parent.width
     implicitHeight: Theme.spacingLg * 4
@@ -21,7 +21,7 @@ Item {
         anchors.fill: parent
         anchors.margins: Theme.spacingSm
         spacing: Theme.spacingSm
-        visible: root.visible
+        visible: root.hasVisibleError
 
         Rectangle {
             id: icon
