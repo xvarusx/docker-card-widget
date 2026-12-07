@@ -9,6 +9,7 @@ import "../services"
 Item {
     id: root
     property var theme
+    property var theme
     property string action: "none"
     property bool pending: false
     signal triggered()
