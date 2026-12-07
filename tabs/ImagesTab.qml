@@ -1,5 +1,6 @@
 import QtQuick
 import "../services"
+import "../components"
 
 // ImagesTab: US4 — read-only image inventory. No action controls (FR-011).
 Item {
