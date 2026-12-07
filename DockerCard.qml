@@ -10,8 +10,8 @@ import "tabs"
 // Card-level states per Availability: loading (skeleton), available (tabs render),
 // daemonDown (guidance), permissionDenied (guidance, actions hidden), error (ErrorBanner above
 // intact tab content with retry).
-// Persistent "MOCK" badge when DockerService.mode === "mock".
-// Subtle "live updates paused" footer when !DockerService.streamConnected (clears on reconnect).
+// Persistent "MOCK" badge when dockerService.mode === "mock".
+// Subtle "live updates paused" footer when !dockerService.streamConnected (clears on reconnect).
 PanelWindow {
     id: cardWindow
     property var settings
@@ -22,6 +22,7 @@ PanelWindow {
     WlrLayershell.layer: WlrLayershell.Bottom
     WlrLayershell.exclusiveZone: 0
     focusable: false
+    color: "transparent"
 
     width: settings.cardWidth
     height: settings.cardHeight
@@ -36,50 +37,56 @@ PanelWindow {
         id: content
         anchors.fill: parent
 
+        Rectangle {
+            anchors.fill: parent
+            color: theme.background
+            z: -1
+        }
+
         // ---------------------------------------------------------------
         // Full-card states: loading / daemonDown / permissionDenied
         // ---------------------------------------------------------------
         Column {
             id: fullCardOverlay
             anchors.fill: parent
-            visible: (DockerService.availability === "loading"
-                      || DockerService.availability === "daemonDown"
-                      || DockerService.availability === "permissionDenied")
-            spacing: Theme.spacingMd
+            visible: (dockerService.availability === "loading"
+                      || dockerService.availability === "daemonDown"
+                      || dockerService.availability === "permissionDenied")
+            spacing: theme.spacingMd
 
             Column {
-                visible: DockerService.availability === "loading"
+                visible: dockerService.availability === "loading"
                 anchors.centerIn: parent
-                spacing: Theme.spacingSm
+                spacing: theme.spacingSm
                 Text {
                     text: "Loading Docker state…"
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeBody
-                    color: Theme.foreground
+                    font.family: theme.fontFamily
+                    font.pixelSize: theme.fontSizeBody
+                    color: theme.foreground
                 }
                 Rectangle {
                     width: parent.width * 0.6
-                    height: Theme.spacingXs
-                    color: Theme.muted
-                    radius: Theme.spacingXs
+                    height: theme.spacingXs
+                    color: theme.muted
+                    radius: theme.spacingXs
                 }
             }
 
             Column {
-                visible: DockerService.availability === "daemonDown"
+                visible: dockerService.availability === "daemonDown"
                 anchors.centerIn: parent
-                spacing: Theme.spacingSm
+                spacing: theme.spacingSm
                 Text {
                     text: "Docker is not running"
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeTitle
-                    color: Theme.foreground
+                    font.family: theme.fontFamily
+                    font.pixelSize: theme.fontSizeTitle
+                    color: theme.foreground
                 }
                 Text {
                     text: "Start the Docker daemon to see container and stack status. The card recovers automatically."
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeBody
-                    color: Theme.muted
+                    font.family: theme.fontFamily
+                    font.pixelSize: theme.fontSizeBody
+                    color: theme.muted
                     wrapMode: Text.WrapAnywhere
                     width: parent.width * 0.8
                     horizontalAlignment: Text.AlignHCenter
@@ -87,20 +94,20 @@ PanelWindow {
             }
 
             Column {
-                visible: DockerService.availability === "permissionDenied"
+                visible: dockerService.availability === "permissionDenied"
                 anchors.centerIn: parent
-                spacing: Theme.spacingSm
+                spacing: theme.spacingSm
                 Text {
                     text: "Permission denied"
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeTitle
-                    color: Theme.foreground
+                    font.family: theme.fontFamily
+                    font.pixelSize: theme.fontSizeTitle
+                    color: theme.foreground
                 }
                 Text {
                     text: "You cannot access the Docker daemon. Add your user to the docker group or use rootless Docker. Start/stop controls are not presented."
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeBody
-                    color: Theme.muted
+                    font.family: theme.fontFamily
+                    font.pixelSize: theme.fontSizeBody
+                    color: theme.muted
                     wrapMode: Text.WrapAnywhere
                     width: parent.width * 0.8
                     horizontalAlignment: Text.AlignHCenter
@@ -114,24 +121,26 @@ PanelWindow {
         Column {
             id: normalCard
             anchors.fill: parent
-            visible: (DockerService.availability === "available"
-                      || DockerService.availability === "error")
+            visible: (dockerService.availability === "available"
+                      || dockerService.availability === "error")
             spacing: 0
 
             TabBar {
                 id: tabBar
+                theme: cardWindow.theme
                 width: parent.width
-                height: Theme.spacingXl * 5
+                height: theme.spacingXl * 5
                 onTabChanged: { cardWindow._currentTabInternal = tab }
             }
 
             // Generic error banner above intact tab content (FR-036).
             ErrorBanner {
                 id: errorBanner
+                theme: cardWindow.theme
                 width: parent.width
-                visible: DockerService.availability === "error"
-                           && DockerService.availabilityError !== null
-                onRetry: DockerService.retryLastRead()
+                visible: dockerService.availability === "error"
+                           && dockerService.availabilityError !== null
+                onRetry: dockerService.retryLastRead()
             }
 
             // Five tabs stacked; only the active one visible.
