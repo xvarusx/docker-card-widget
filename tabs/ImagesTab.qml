@@ -84,6 +84,7 @@ Item {
 
         SearchField {
             id: search
+            theme: root.theme
             width: parent.width
             enabled: model.count > 0
             placeholder: "Filter images…"
@@ -108,6 +109,7 @@ Item {
                 anchors.fill: parent
                 model: filteredModel
                 delegate: ResourceRow {
+                    theme: root.theme
                     width: list.width
                     tab: "images"
                     readOnly: true
@@ -121,6 +123,7 @@ Item {
 
         EmptyState {
             id: empty
+            theme: root.theme
             anchors.fill: listBg
             tab: "images"
             query: root.query
@@ -130,6 +133,7 @@ Item {
 
         EmptyState {
             id: noMatch
+            theme: root.theme
             anchors.fill: listBg
             tab: "images"
             query: root.query
