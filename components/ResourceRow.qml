@@ -192,6 +192,10 @@ Item {
         id: hoverArea
         anchors.fill: parent
         hoverEnabled: true
+        // This area exists only to paint row hover feedback. It must never
+        // accept pointer buttons: doing so places it above ActionButton's
+        // MouseArea and swallows start/stop clicks.
+        acceptedButtons: Qt.NoButton
         enabled: !root.isReadOnlyTab
         onEntered: root.hovered = true
         onExited: root.hovered = false
