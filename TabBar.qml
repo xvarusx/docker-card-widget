@@ -1,5 +1,5 @@
 import QtQuick
-import services
+import "services"
 
 // TabBar: canonical tab strip with count badges and focused-mode keyboard switching.
 // currentTab: string — one of Stacks, Images, Containers, Networks, Volumes
