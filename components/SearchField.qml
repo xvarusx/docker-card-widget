@@ -5,7 +5,7 @@ import "../services"
 // query: string (read-write, retained per tab)
 // enabled: bool — visible and disabled when active tab has zero items
 // placeholder: string
-// queryChanged(string): emitted when the user types
+// searchQueryChanged(string): emitted when the user types
 // escapePressed: emitted when Escape is pressed (caller releases focus)
 // setQuery(q): externally set the query (keeps text in sync)
 // input: the inner TextInput (for caller focus management)
@@ -14,18 +14,18 @@ Item {
     property string query: ""
     property bool enabled: true
     property string placeholder: qsTr("Search…")
-    signal queryChanged(string query)
+    signal searchQueryChanged(string query)
     signal escapePressed
-    property var input: textInput
+    property var textInputRef: textInput
 
-    property int height: Theme.spacingXl * 4
-    property int width: Theme.spacingLg * 14
+    readonly property int implicitHeight: Theme.spacingXl * 4
+    readonly property int implicitWidth: Theme.spacingLg * 14
 
     TextInput {
         id: textInput
         anchors.fill: parent
         text: root.query
-        placeholderText: root.placeholder
+        // placeholderText not supported in this Qt version; using display text overlay
         enabled: root.enabled
         focus: false // click-granted only
         selectByMouse: false
@@ -33,17 +33,16 @@ Item {
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSizeBody
         color: Theme.foreground
-        placeholderColor: Theme.muted
 
         // Bidirectional query binding.
         onTextEdited: {
             root.query = text
-            root.queryChanged(text)
+            root.searchQueryChanged(text)
         }
         onTextChanged: {
             if (text !== root.query) {
                 root.query = text
-                root.queryChanged(text)
+                root.searchQueryChanged(text)
             }
         }
 
@@ -101,5 +100,4 @@ Item {
 
     Accessible.name: root.placeholder
     Accessible.role: Accessible.Search
-    Accessible.enabled: root.enabled
 }

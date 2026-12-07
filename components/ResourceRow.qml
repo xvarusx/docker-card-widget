@@ -5,7 +5,7 @@ import "."
 
 // ResourceRow — shared row shell for all five tabs.
 // resource: variant model row   tab: stacks|containers|images|networks|volumes
-// readOnly: bool   onAction(string action): callback   rowHeight: int
+// readOnly: bool   action(string action): callback   rowHeight: int
 // Hover state, ElideRight truncation on ALL text, error slot, read-only mode.
 // Uses StatusDot and ActionButton internally.
 Item {
@@ -14,7 +14,7 @@ Item {
     property string tab: "containers"
     property bool readOnly: false
     property int rowHeight: Theme.spacingLg * 5
-    signal onAction(string action, string targetId)
+    signal action(string action, string targetId)
 
     readonly property bool isContainer: tab === "containers"
     readonly property bool isStack: tab === "stacks"
@@ -153,7 +153,7 @@ Item {
             pending: rPendingAction.length > 0
             accessibleName: rAvailableAction === "start" ? qsTr("Start %1").arg(rName)
                            : qsTr("Stop %1").arg(rName)
-            onTriggered: root.onAction(rAvailableAction, resource ? (resource.id || "") : "")
+            onTriggered: root.action(rAvailableAction, resource ? (resource.id || "") : "")
             enabled: rPendingAction.length === 0
         }
 
@@ -164,7 +164,7 @@ Item {
             action: "start"
             pending: rPendingAction === "start"
             accessibleName: qsTr("Start all services in %1").arg(rName)
-            onTriggered: root.onAction("start", resource ? (resource.name || resource.id || "") : "")
+            onTriggered: root.action("start", resource ? (resource.name || resource.id || "") : "")
             enabled: rPendingAction !== "start"
         }
         ActionButton {
@@ -173,7 +173,7 @@ Item {
             action: "stop"
             pending: rPendingAction === "stop"
             accessibleName: qsTr("Stop all services in %1").arg(rName)
-            onTriggered: root.onAction("stop", resource ? (resource.name || resource.id || "") : "")
+            onTriggered: root.action("stop", resource ? (resource.name || resource.id || "") : "")
             enabled: rPendingAction !== "stop"
         }
     }

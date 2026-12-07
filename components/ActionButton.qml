@@ -106,5 +106,4 @@ Item {
 
     Accessible.name: root.accessibleName
     Accessible.role: Accessible.Button
-    Accessible.enabled: !root.isDisabled
 }

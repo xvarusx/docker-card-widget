@@ -103,7 +103,7 @@ Item {
         }
 
         // Partial: half-filled semicircle (stack aggregate + container partial).
-        Item {
+        Rectangle {
             id: halfFill
             width: root.dotSize
             height: root.dotSize
@@ -111,6 +111,7 @@ Item {
             clip: true
             anchors.centerIn: parent
             opacity: root.isPartial ? 1 : 0
+            color: "transparent"
             Rectangle {
                 width: root.dotSize
                 height: root.dotSize / 2

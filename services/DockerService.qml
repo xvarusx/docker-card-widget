@@ -1,9 +1,8 @@
-pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
 
-QtObject {
+Item {
     id: root
 
     // Public models (read-only to UI consumers)
@@ -63,6 +62,12 @@ QtObject {
     property var _stackActionErrors: ({})
     property var _errorHistory: []
     property int _droppedMalformedCount: 0
+
+    // Stderr buffers for process error handling (must be at root level for root._xxx access)
+    property string _psErrBuf: ""
+    property string _imgErrBuf: ""
+    property string _netErrBuf: ""
+    property string _volErrBuf: ""
 
     // Refresh coordination
     property bool _refreshInFlight: false
@@ -1163,7 +1168,6 @@ QtObject {
             waitForEnd: true
             onStreamFinished: root._psErrBuf = text
         }
-        property string _psErrBuf: ""
         onExited: function(exitCode) {
             if (exitCode === 0) {
                 root._rawContainers = root._parseNdjson(root._psBuf, root._parsePsObject);
@@ -1217,7 +1221,6 @@ QtObject {
             waitForEnd: true
             onStreamFinished: root._imgErrBuf = text
         }
-        property string _imgErrBuf: ""
         onExited: function(exitCode) {
             if (exitCode === 0) {
                 root._rawImages = root._parseNdjson(root._imgBuf, root._parseImageObject);
@@ -1244,7 +1247,6 @@ QtObject {
             waitForEnd: true
             onStreamFinished: root._netErrBuf = text
         }
-        property string _netErrBuf: ""
         onExited: function(exitCode) {
             if (exitCode === 0) {
                 root._rawNetworks = root._parseNdjson(root._netBuf, root._parseNetworkObject);
@@ -1271,7 +1273,6 @@ QtObject {
             waitForEnd: true
             onStreamFinished: root._volErrBuf = text
         }
-        property string _volErrBuf: ""
         onExited: function(exitCode) {
             if (exitCode === 0) {
                 root._rawVolumes = root._parseNdjson(root._volBuf, root._parseVolumeObject);

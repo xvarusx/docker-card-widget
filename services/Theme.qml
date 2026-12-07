@@ -1,19 +1,18 @@
-pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 
-QtObject {
+Item {
     id: root
 
-    // Public color tokens (read-only consumers)
-    property color foreground: sysPalette.windowText
-    property color background: sysPalette.window
-    property color surface: sysPalette.base
-    property color border: sysPalette.mid
-    property color muted: sysPalette.placeholderText
-    property color accent: sysPalette.highlight
+    // Public color tokens (read-only consumers) - initialized with fallback values
+    property color foreground: "#ffffff"
+    property color background: "#000000"
+    property color surface: "#1e1e1e"
+    property color border: "#333333"
+    property color muted: "#888888"
+    property color accent: "#0078d4"
     property color urgent: "#f85149"
     property color success: "#2ea043"
     property color warning: "#d29922"
@@ -62,11 +61,6 @@ QtObject {
         _homeDir + "/.config/omarchy/current/theme/colors.toml"
     ]
     readonly property string _generationPath: _xdgState + "/omarchy/current/theme.generation"
-
-    property SystemPalette _sysPalette: SystemPalette {
-        id: sysPalette
-        colorGroup: SystemPalette.Active
-    }
 
     function _linearize(channel) {
         return channel <= 0.03928
@@ -126,14 +120,19 @@ QtObject {
 
     function _applyFallbackPalette() {
         fallbackActive = true;
-        var bg = sysPalette.window;
-        var surf = sysPalette.base;
+        // Hardcoded fallback palette (matches typical dark theme)
+        var bg = Qt.color("#000000");
+        var surf = Qt.color("#1e1e1e");
+        var fg = Qt.color("#ffffff");
+        var muted = Qt.color("#888888");
+        var mid = Qt.color("#333333");
+        var highlight = Qt.color("#0078d4");
         background = bg;
         surface = surf;
-        foreground = ensureContrast(ensureContrast(sysPalette.windowText, surf, 4.5), bg, 4.5);
-        muted = ensureContrast(sysPalette.placeholderText, surf, 4.5);
-        border = sysPalette.mid;
-        accent = sysPalette.highlight;
+        foreground = ensureContrast(ensureContrast(fg, surf, 4.5), bg, 4.5);
+        muted = ensureContrast(muted, surf, 4.5);
+        border = mid;
+        accent = highlight;
         urgent = ensureContrast("#f85149", surf, 4.5);
         success = ensureContrast("#2ea043", surf, 4.5);
         warning = ensureContrast("#d29922", surf, 4.5);
@@ -179,12 +178,12 @@ QtObject {
         }
 
         fallbackActive = false;
-        var bgCol = Qt.color(parsed["background"] || sysPalette.window);
-        var surfCol = Qt.color(parsed["darker_background"] || parsed["dark_background"] || parsed["background"] || sysPalette.base);
-        var fgRaw = Qt.color(parsed["foreground"] || sysPalette.windowText);
-        var mutedRaw = Qt.color(parsed["muted"] || parsed["foreground"] || sysPalette.placeholderText);
-        var borderCol = Qt.color(parsed["selection"] || parsed["muted"] || sysPalette.mid);
-        var accentCol = Qt.color(parsed["accent"] || sysPalette.highlight);
+        var bgCol = Qt.color(parsed["background"] || "#000000");
+        var surfCol = Qt.color(parsed["darker_background"] || parsed["dark_background"] || parsed["background"] || "#1e1e1e");
+        var fgRaw = Qt.color(parsed["foreground"] || "#ffffff");
+        var mutedRaw = Qt.color(parsed["muted"] || parsed["foreground"] || "#888888");
+        var borderCol = Qt.color(parsed["selection"] || parsed["muted"] || "#333333");
+        var accentCol = Qt.color(parsed["accent"] || "#0078d4");
         var urgentRaw = Qt.color(parsed["red"] || "#f85149");
         var successRaw = Qt.color(parsed["green"] || "#2ea043");
         var warningRaw = Qt.color(parsed["yellow"] || "#d29922");

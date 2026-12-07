@@ -1,18 +1,43 @@
 import QtQuick
-import "../services"
 import "../components"
 
 // ContainersTab: US1 — start/stop a single container.
-// Reads DockerService.containers model; row controls driven by Container.availableAction (FR-006).
+// Reads dockerService.containers model; row controls driven by Container.availableAction (FR-006).
 Item {
     id: root
     readonly property string tabId: "containers"
     signal tabActivated()
     signal countChanged(int count)
 
-    property var model: DockerService.containers
+    property var dockerService
+    property var theme
+    property var model
     property string query: ""
     property int visibleCount: 0
+
+    // Default theme values to avoid undefined during initial render
+    function _defaultTheme() {
+        return {
+            background: "#1e1e1e",
+            surface: "#1e1e1e",
+            border: "#333333",
+            foreground: "#ffffff",
+            muted: "#888888",
+            urgent: "#f85149",
+            spacingXs: 2,
+            spacingSm: 4,
+            spacingMd: 6,
+            spacingLg: 8,
+            spacingXl: 10,
+            fontFamily: "monospace",
+            fontSizeCaption: 10,
+            fontSizeBody: 12,
+            fontSizeTitle: 14
+        }
+    }
+
+    // Effective theme with fallback to defaults
+    readonly property var effectiveTheme: theme || _defaultTheme()
 
     // Filtered proxy model.
     ListModel {
@@ -39,10 +64,17 @@ Item {
         root.countChanged(filteredModel.count)
     }
 
-    Component.onCompleted: {
+    function updateModel() {
+        root.model = (dockerService && dockerService.containers) ? dockerService.containers : null
         rebuild()
+    }
+
+    Component.onCompleted: {
+        updateModel()
         root.tabActivated()
     }
+    onDockerServiceChanged: updateModel()
+
     // Watch the source model for changes.
     Connections {
         target: model
@@ -59,14 +91,20 @@ Item {
             enabled: model.count > 0
             placeholder: "Filter containers…"
             onQueryChanged: { root.query = search.query; root.rebuild() }
-            onEscapePressed: { search.input.focus = false }
+            onEscapePressed: { search.textInputRef.focus = false }
         }
 
         Rectangle {
             id: listBg
             anchors.fill: parent
-            color: Theme.background
+            color: effectiveTheme.background
             layer.enabled: true
+
+            // Click anywhere on the list background to focus the search field (FR-004, quickstart scenario 11).
+            MouseArea {
+                anchors.fill: parent
+                onClicked: search.textInputRef.focus = true
+            }
 
             ListView {
                 id: list
@@ -78,13 +116,13 @@ Item {
                     readOnly: false
                     resource: modelData
                     onAction: function(action, targetId) {
-                        if (action === "start") DockerService.startContainer(targetId)
-                        else if (action === "stop") DockerService.stopContainer(targetId)
+                        if (action === "start") dockerService.startContainer(targetId)
+                        else if (action === "stop") dockerService.stopContainer(targetId)
                     }
-                    rowHeight: Theme.spacingXl * 4
+                    rowHeight: effectiveTheme.spacingXl * 4
                 }
                 clip: true
-                spacing: Theme.spacingXs
+                spacing: effectiveTheme.spacingXs
             }
         }
 

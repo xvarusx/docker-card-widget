@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import "services"
 import "components"
+import "tabs"
 
 Scope {
     id: root
@@ -11,10 +12,10 @@ Scope {
     // Placement settings (screenName, anchor, marginX/Y, cardWidth/Height) — read once at startup.
     Settings { id: settings }
 
-    // Live theme + Hyprland appearance singleton (colors, radius, surfaceAlpha, blur, typography).
+    // Live theme + Hyprland appearance (colors, radius, surfaceAlpha, blur, typography).
     Theme { id: theme }
 
-    // Sole Docker access singleton (models, availability, four-method mutation surface).
+    // Sole Docker access (models, availability, four-method mutation surface).
     DockerService { id: dockerService }
 
     // The one always-visible card. No IpcHandler, no show/hide/toggle, no keybinding (Principle X, FR-033).

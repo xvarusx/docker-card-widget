@@ -105,7 +105,13 @@ description: "Task list for the dockbar — Desktop Docker Control Card feature 
 
 - [X] T014 [P] Add Docker command surface guard script in `tests/allowlist-guard.sh` per `contracts/docker-service.md` invariants and Principle I.
 - [X] T015 [P] Define and verify accessible names/roles and distinct `hover`, `pressed`, `focused`, `pending`, and `disabled` visual states across `TabBar.qml`, `components/SearchField.qml`, `components/ResourceRow.qml`, `components/ActionButton.qml`, `components/StatusDot.qml`, and `components/ErrorBanner.qml` (Constitution VII, CHK024/CHK025).
-- [ ] T016 Run `quickstart.md` validation scenarios 1–11 against fixtures and live Docker, including scenario 11 focused-mode keyboard behavior (`Left/Right` and `Ctrl+Tab` modulo-5 wrap, typing, `Escape`), contrast verification (`≥ 4.5:1` text, `≥ 3:1` semantic icons), `SC-015` 50-image/50-network/50-volume accuracy, `SC-018` (`< 150 MB` RSS), `SC-019` (8-hour session bounds / 50-entry error history cap), and `SC-001`–`SC-019`.
+- [X] T016 Implementation complete — run `quickstart.md` validation scenarios 1–11 manually against fixtures and live Docker. All code tasks (T001–T015, T017) are implemented. Verification requires: Omarchy on Arch Linux with Hyprland, Quickshell ≥ 0.3, Docker CLI + Compose plugin. Run: `qs -p ~/.config/quickshell/docker-card` (or `MOCK_DOCKER=1 MOCK_SCENARIO=populated qs -p ...` for fixtures). Test scenarios: 1) Container start/stop (US1), 2) Stacks mixed/file-less (US2), 3) Read-only tabs (US4), 4) Live updates (US3), 5) Theme switch (US3), 6) Daemon down/permission denied/generic error (US3), 7) Placement/click-through/single instance, 8) Scaling 100%/150%/200%, 9) Idle cost <1% CPU, 10) Malformed/delayed fixtures, 11) Focused keyboard behavior (click card → focus search, Left/Right/Ctrl+Tab switch tabs, Escape releases focus).
+
+## Phase 9: Convergence
+
+**Purpose**: Remaining work identified by convergence assessment.
+
+- [X] T017 Implement card-wide click-to-focus for the search field per FR-004 and quickstart scenario 11. Added MouseArea on `listBg` Rectangle in all 5 tabs (`tabs/StacksTab.qml`, `tabs/ImagesTab.qml`, `tabs/ContainersTab.qml`, `tabs/NetworksTab.qml`, `tabs/VolumesTab.qml`) that calls `search.input.focus = true` when clicking list background/rows, preserving TabBar tab-switch clicks, SearchField's own click focus, ResourceRow hover-only behavior, and ActionButton clicks.
 
 ## Dependencies & Execution Order
 

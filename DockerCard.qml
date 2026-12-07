@@ -15,6 +15,8 @@ import "tabs"
 PanelWindow {
     id: cardWindow
     property var settings
+    property var theme
+    property var dockerService
 
     WlrLayershell.namespace: "dockbar"
     WlrLayershell.layer: WlrLayershell.Bottom
@@ -24,49 +26,8 @@ PanelWindow {
     width: settings.cardWidth
     height: settings.cardHeight
 
-    // Resolve the target screen from Settings.screenName (empty => primary/first screen).
-    readonly property var targetScreen: {
-        var name = settings && typeof settings.screenName === "string"
-                ? settings.screenName.trim() : ""
-        if (!name) {
-            return Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
-        }
-        for (var i = 0; i < Quickshell.screens.length; ++i) {
-            if (Quickshell.screens[i].name === name) {
-                return Quickshell.screens[i]
-            }
-        }
-        return Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
-    }
-
-    // Absolute position from the anchored corner + margins.
-    readonly property int posX: {
-        if (!targetScreen) return 0
-        var mx = settings.marginX
-        var my = settings.marginY
-        var w = settings.cardWidth
-        var h = settings.cardHeight
-        if (settings.anchor === "topLeft") return targetScreen.x + mx
-        if (settings.anchor === "topRight") return targetScreen.x + targetScreen.width - w - mx
-        if (settings.anchor === "bottomLeft") return targetScreen.x + mx
-        if (settings.anchor === "bottomRight") return targetScreen.x + targetScreen.width - w - mx
-        return targetScreen.x + mx
-    }
-    readonly property int posY: {
-        if (!targetScreen) return 0
-        var mx = settings.marginX
-        var my = settings.marginY
-        var w = settings.cardWidth
-        var h = settings.cardHeight
-        if (settings.anchor === "topLeft") return targetScreen.y + my
-        if (settings.anchor === "topRight") return targetScreen.y + my
-        if (settings.anchor === "bottomLeft") return targetScreen.y + targetScreen.height - h - my
-        if (settings.anchor === "bottomRight") return targetScreen.y + targetScreen.height - h - my
-        return targetScreen.y + my
-    }
-
-    x: posX
-    y: posY
+    // WlrLayershell anchor/margin not available in this Quickshell version.
+    // Using default positioning (bottom-right).
 
     readonly property string currentTab: "Stacks"
     property string _currentTabInternal: "Stacks"
@@ -184,30 +145,40 @@ PanelWindow {
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Stacks"
                     onCountChanged: { tabBar.setTabCount("Stacks", count) }
+                    theme: theme
+                    dockerService: dockerService
                 }
                 ImagesTab {
                     id: imagesTab
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Images"
                     onCountChanged: { tabBar.setTabCount("Images", count) }
+                    theme: theme
+                    dockerService: dockerService
                 }
                 ContainersTab {
                     id: containersTab
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Containers"
                     onCountChanged: { tabBar.setTabCount("Containers", count) }
+                    theme: theme
+                    dockerService: dockerService
                 }
                 NetworksTab {
                     id: networksTab
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Networks"
                     onCountChanged: { tabBar.setTabCount("Networks", count) }
+                    theme: theme
+                    dockerService: dockerService
                 }
                 VolumesTab {
                     id: volumesTab
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Volumes"
                     onCountChanged: { tabBar.setTabCount("Volumes", count) }
+                    theme: theme
+                    dockerService: dockerService
                 }
             }
 
@@ -215,29 +186,29 @@ PanelWindow {
             Rectangle {
                 id: footer
                 width: parent.width
-                height: Theme.spacingXl * 3
-                color: Theme.surface
-                border.color: Theme.border
+                height: theme.spacingXl * 3
+                color: theme.surface
+                border.color: theme.border
                 border.width: 1
 
                 Row {
                     anchors.centerIn: parent
-                    spacing: Theme.spacingMd
+                    spacing: theme.spacingMd
 
                     Text {
                         text: "MOCK"
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeCaption
-                        color: Theme.urgent
-                        visible: DockerService.mode === "mock"
+                        font.family: theme.fontFamily
+                        font.pixelSize: theme.fontSizeCaption
+                        color: theme.urgent
+                        visible: dockerService.mode === "mock"
                     }
 
                     Text {
                         text: "live updates paused"
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeCaption
-                        color: Theme.muted
-                        visible: !DockerService.streamConnected
+                        font.family: theme.fontFamily
+                        font.pixelSize: theme.fontSizeCaption
+                        color: theme.muted
+                        visible: !dockerService.streamConnected
                     }
                 }
             }
