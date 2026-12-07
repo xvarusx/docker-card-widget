@@ -11,6 +11,7 @@ import "../services"
 // input: the inner TextInput (for caller focus management)
 Item {
     id: root
+    property var theme
     property string query: ""
     property bool enabled: true
     property string placeholder: qsTr("Search…")
@@ -18,8 +19,8 @@ Item {
     signal escapePressed
     property var textInputRef: textInput
 
-    readonly property int implicitHeight: Theme.spacingXl * 4
-    readonly property int implicitWidth: Theme.spacingLg * 14
+    readonly property int implicitHeight: root.theme.spacingXl * 4
+    readonly property int implicitWidth: root.theme.spacingLg * 14
 
     TextInput {
         id: textInput
@@ -30,9 +31,9 @@ Item {
         focus: false // click-granted only
         selectByMouse: false
 
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSizeBody
-        color: Theme.foreground
+        font.family: root.theme.fontFamily
+        font.pixelSize: root.theme.fontSizeBody
+        color: root.theme.foreground
 
         // Bidirectional query binding.
         onTextEdited: {
@@ -58,9 +59,9 @@ Item {
     Rectangle {
         id: inputBg
         anchors.fill: parent
-        radius: Theme.radius
-        color: Theme.surface
-        border.color: textInput.focus ? Theme.accent : Theme.border
+        radius: root.theme.radius
+        color: root.theme.surface
+        border.color: textInput.focus ? root.theme.accent : root.theme.border
         border.width: textInput.focus ? 2 : 1
         layer.enabled: true
     }
@@ -69,12 +70,12 @@ Item {
         id: inputText
         anchors.fill: parent
         anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: Theme.spacingSm
-        anchors.rightMargin: Theme.spacingSm
+        anchors.leftMargin: root.theme.spacingSm
+        anchors.rightMargin: root.theme.spacingSm
         text: textInput.displayText
-        font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSizeBody
-        color: textInput.focus ? Theme.foreground : Theme.muted
+        font.family: root.theme.fontFamily
+        font.pixelSize: root.theme.fontSizeBody
+        color: textInput.focus ? root.theme.foreground : root.theme.muted
         elide: Text.ElideRight
     }
 
