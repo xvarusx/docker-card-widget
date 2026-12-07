@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import services
+import "../services"
 
 // StatusDot — shape + color status cue (never color alone).
 // state: created | running | paused | restarting | exited | dead | removing | unknown
