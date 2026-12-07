@@ -1,8 +1,8 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import services
-import components
+import "services"
+import "components"
 
 // DockerCard: fixed Bottom-layer PanelWindow, always visible (Principle X, FR-031–FR-033).
 // Anchored to the configured corner with margins/size from Settings.
