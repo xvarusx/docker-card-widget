@@ -2,8 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
-import services
-import components
+import "services"
+import "components"
 
 Scope {
     id: root
