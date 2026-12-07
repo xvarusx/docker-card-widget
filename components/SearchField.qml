@@ -1,5 +1,5 @@
 import QtQuick
-import services
+import "../services"
 
 // SearchField — the ONLY keyboard-focusable control in the card (FR-004).
 // query: string (read-write, retained per tab)
