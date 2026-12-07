@@ -9,7 +9,6 @@ import "../services"
 Item {
     id: root
     property var theme
-    property var theme
     property var error: null
     signal retry
 
