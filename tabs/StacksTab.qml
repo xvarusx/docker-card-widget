@@ -1,5 +1,6 @@
 import QtQuick
 import "../services"
+import "../components"
 
 // StacksTab: US2 — start-all/stop-all a whole Compose stack.
 // Reads DockerService.stacks model; controls driven by Stack.startAllowed/stopAllowed (FR-008, FR-009, FR-010).
