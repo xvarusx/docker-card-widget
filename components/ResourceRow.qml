@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
-import services
-import components
+import "../services"
+import "."
 
 // ResourceRow — shared row shell for all five tabs.
 // resource: variant model row   tab: stacks|containers|images|networks|volumes
