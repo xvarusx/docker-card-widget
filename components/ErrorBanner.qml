@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import services
+import "../services"
 
 // ErrorBanner — generic error state (FR-036).
 // error: AvailabilityError {message, operation, retryAvailable}   onRetry: callback
