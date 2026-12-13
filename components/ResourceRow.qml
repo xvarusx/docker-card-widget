@@ -24,7 +24,7 @@ Item {
     }
 
     readonly property var effectiveTheme: theme || _defaultTheme()
-    property int rowHeight: root.effectiveTheme.spacingXl * 7
+    property int rowHeight: root.effectiveTheme.spacingXl * 8 + root.effectiveTheme.spacingLg
 
     readonly property bool isContainer: tab === "containers"
     readonly property bool isStack: tab === "stacks"
@@ -91,9 +91,9 @@ Item {
     readonly property color stateColor: {
         if (errorVisible) return effectiveTheme.urgent
         if (rState === "running") return effectiveTheme.startColor
-        if (rState === "paused" || rState === "partial") return effectiveTheme.warning
-        if (rState === "restarting") return effectiveTheme.accent
-        if (rState === "dead") return effectiveTheme.urgent
+        if (rState === "exited" || rState === "created" || rState === "dead") return effectiveTheme.stopColor
+        if (rState === "partial") return effectiveTheme.accent
+        if (rState === "paused" || rState === "restarting") return effectiveTheme.accent
         if (isReadOnlyTab && rInUse) return effectiveTheme.startColor
         return effectiveTheme.muted
     }
@@ -123,25 +123,25 @@ Item {
                 : isContainer ? (rName + " " + rStatusText)
                 : primaryText
         anchors.left: parent.left
-        anchors.leftMargin: root.effectiveTheme.spacingMd + root.effectiveTheme.spacingSm
+        anchors.leftMargin: root.effectiveTheme.spacingLg
         anchors.top: parent.top
-        anchors.topMargin: root.effectiveTheme.spacingMd + root.effectiveTheme.spacingSm
+        anchors.topMargin: root.effectiveTheme.spacingLg
     }
 
     Item {
         id: textBand
         anchors.left: rowDot.right
-        anchors.leftMargin: root.effectiveTheme.spacingMd
+        anchors.leftMargin: root.effectiveTheme.spacingLg
         anchors.right: actions.left
-        anchors.rightMargin: root.effectiveTheme.spacingMd
+        anchors.rightMargin: root.effectiveTheme.spacingLg
         anchors.top: parent.top
-        anchors.topMargin: root.effectiveTheme.spacingSm
+        anchors.topMargin: root.effectiveTheme.spacingMd
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.effectiveTheme.spacingSm
+        anchors.bottomMargin: root.effectiveTheme.spacingMd
 
         Column {
             anchors.fill: parent
-            spacing: root.effectiveTheme.spacingXs
+            spacing: root.effectiveTheme.spacingSm
 
             Item {
                 width: parent.width
@@ -207,9 +207,9 @@ Item {
     Row {
         id: actions
         anchors.right: parent.right
-        anchors.rightMargin: root.effectiveTheme.spacingMd
+        anchors.rightMargin: root.effectiveTheme.spacingLg
         anchors.verticalCenter: parent.verticalCenter
-        spacing: root.effectiveTheme.spacingSm
+        spacing: root.effectiveTheme.spacingMd
         visible: !root.isReadOnlyTab
         width: implicitWidth
 
@@ -249,13 +249,13 @@ Item {
 
     Rectangle {
         anchors.left: parent.left
-        anchors.leftMargin: root.effectiveTheme.spacingXl * 4
+        anchors.leftMargin: root.effectiveTheme.spacingLg + root.effectiveTheme.spacingMd + root.effectiveTheme.spacingLg
         anchors.right: parent.right
-        anchors.rightMargin: root.effectiveTheme.spacingMd
+        anchors.rightMargin: root.effectiveTheme.spacingLg
         anchors.bottom: parent.bottom
         height: 1
         color: root.effectiveTheme.border
-        opacity: 0.45
+        opacity: 0.35
     }
 
     MouseArea {

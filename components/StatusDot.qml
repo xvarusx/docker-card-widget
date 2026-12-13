@@ -60,14 +60,15 @@ Item {
         height: root.dotSize
         radius: root.dotSize / 2
         color: root.isRunning ? root.effectiveTheme.startColor
-                : root.isStopped ? "transparent"
-                : root.isPaused ? root.effectiveTheme.warning
-                : root.isDead ? root.effectiveTheme.urgent
-                : root.isRemoving ? root.effectiveTheme.muted
+                : root.isStopped ? root.effectiveTheme.stopColor
+                : root.isDead ? root.effectiveTheme.stopColor
+                : root.isPartial ? root.effectiveTheme.accent
+                : root.isPaused ? root.effectiveTheme.accent
                 : root.isRestarting ? root.effectiveTheme.accent
+                : root.isRemoving ? root.effectiveTheme.muted
                 : root.effectiveTheme.muted
-        border.color: root.isStopped ? root.effectiveTheme.muted : color
-        border.width: root.isStopped ? root.effectiveTheme.spacingXs / 2 : 0
+        border.color: color
+        border.width: 0
         anchors.centerIn: parent
 
         // Restarting: spinning arc cue around the dot (shape + motion).
@@ -103,7 +104,7 @@ Item {
                 width: root.dotSize / 6
                 height: root.dotSize
                 radius: root.dotSize / 12
-                color: root.effectiveTheme.urgent
+                color: root.effectiveTheme.stopColor
                 anchors.centerIn: parent
                 rotation: 45
             }
@@ -111,7 +112,7 @@ Item {
                 width: root.dotSize / 6
                 height: root.dotSize
                 radius: root.dotSize / 12
-                color: root.effectiveTheme.urgent
+                color: root.effectiveTheme.stopColor
                 anchors.centerIn: parent
                 rotation: -45
             }
@@ -146,7 +147,7 @@ Item {
             Rectangle {
                 width: root.dotSize
                 height: root.dotSize / 2
-                color: root.theme.muted
+                color: root.effectiveTheme.accent
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
             }

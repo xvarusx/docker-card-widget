@@ -43,8 +43,8 @@ Item {
     // Effective theme with fallback to defaults
     readonly property var effectiveTheme: theme || _defaultTheme()
 
-    property int tabHeight: root.effectiveTheme.spacingXl * 5
-    property int spacing: root.effectiveTheme.spacingXs
+    property int tabHeight: root.effectiveTheme.spacingXl * 6
+    property int spacing: root.effectiveTheme.spacingSm
 
     Row {
         id: tabRow

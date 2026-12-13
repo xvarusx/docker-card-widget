@@ -198,7 +198,7 @@ PanelWindow {
             Rectangle {
                 id: footer
                 width: parent.width
-                height: theme.spacingXl * 3
+                height: theme.spacingXl * 4
                 color: theme.surface
                 border.color: theme.border
                 border.width: 1

@@ -11,8 +11,8 @@ Item {
     property string anchor: "bottomRight"
     property int marginX: 24
     property int marginY: 24
-    property int cardWidth: 420
-    property int cardHeight: 560
+    property int cardWidth: 480
+    property int cardHeight: 640
 
     property bool _loggedInvalid: false
     readonly property var _validAnchors: ["topLeft", "topRight", "bottomLeft", "bottomRight"]
@@ -73,8 +73,8 @@ Item {
             property string anchor: "bottomRight"
             property int marginX: 24
             property int marginY: 24
-            property int width: 420
-            property int height: 560
+            property int width: 480
+            property int height: 640
         }
 
         onLoaded: {
