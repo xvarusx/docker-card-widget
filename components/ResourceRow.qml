@@ -124,8 +124,7 @@ Item {
                 : primaryText
         anchors.left: parent.left
         anchors.leftMargin: root.effectiveTheme.spacingLg
-        anchors.top: parent.top
-        anchors.topMargin: root.effectiveTheme.spacingLg
+        anchors.verticalCenter: parent.verticalCenter
     }
 
     Item {
@@ -134,13 +133,11 @@ Item {
         anchors.leftMargin: root.effectiveTheme.spacingLg
         anchors.right: actions.left
         anchors.rightMargin: root.effectiveTheme.spacingLg
-        anchors.top: parent.top
-        anchors.topMargin: root.effectiveTheme.spacingMd
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.effectiveTheme.spacingMd
+        anchors.verticalCenter: parent.verticalCenter
+        height: contentColumn.implicitHeight
 
         Column {
-            anchors.fill: parent
+            id: contentColumn
             spacing: root.effectiveTheme.spacingSm
 
             Item {
