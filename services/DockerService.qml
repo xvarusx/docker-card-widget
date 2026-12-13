@@ -1446,20 +1446,8 @@ Item {
             mockErrorFile.reload();
             return;
         }
-        mockContainersFile.path = _fixtureBaseFor("containers") + "containers.json";
-        mockInspectFile.path = _fixtureBaseFor("inspect") + "inspect.json";
-        mockStacksFile.path = _fixtureBaseFor("stacks") + "stacks.json";
-        mockImagesFile.path = _fixtureBaseFor("images") + "images.json";
-        mockNetworksFile.path = _fixtureBaseFor("networks") + "networks.json";
-        mockVolumesFile.path = _fixtureBaseFor("volumes") + "volumes.json";
+        // FileView paths are set via property bindings, they will load automatically
         mockEventsFile.path = Quickshell.shellDir + "/fixtures/populated/events.json";
-
-        mockContainersFile.reload();
-        mockInspectFile.reload();
-        mockStacksFile.reload();
-        mockImagesFile.reload();
-        mockNetworksFile.reload();
-        mockVolumesFile.reload();
         mockEventsFile.reload();
 
         if (mockScenario === "delayed") {
@@ -1501,7 +1489,10 @@ Item {
 
     property FileView _mockContainersFile: FileView {
         id: mockContainersFile
-        preload: false
+        preload: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+        path: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+            ? _fixtureBaseFor("containers") + "containers.json"
+            : ""
         printErrors: false
         onLoaded: {
             root._rawContainers = root._parseNdjson(mockContainersFile.text(), root._parsePsObject);
@@ -1513,7 +1504,10 @@ Item {
 
     property FileView _mockInspectFile: FileView {
         id: mockInspectFile
-        preload: false
+        preload: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+        path: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+            ? _fixtureBaseFor("inspect") + "inspect.json"
+            : ""
         printErrors: false
         onLoaded: {
             root._mockInspectText = mockInspectFile.text();
@@ -1525,7 +1519,10 @@ Item {
 
     property FileView _mockStacksFile: FileView {
         id: mockStacksFile
-        preload: false
+        preload: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+        path: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+            ? _fixtureBaseFor("stacks") + "stacks.json"
+            : ""
         printErrors: false
         onLoaded: {
             root._rawComposeStacks = root._parseComposeLsJson(mockStacksFile.text());
@@ -1537,7 +1534,10 @@ Item {
 
     property FileView _mockImagesFile: FileView {
         id: mockImagesFile
-        preload: false
+        preload: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+        path: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+            ? _fixtureBaseFor("images") + "images.json"
+            : ""
         printErrors: false
         onLoaded: {
             root._rawImages = root._parseNdjson(mockImagesFile.text(), root._parseImageObject);
@@ -1549,7 +1549,10 @@ Item {
 
     property FileView _mockNetworksFile: FileView {
         id: mockNetworksFile
-        preload: false
+        preload: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+        path: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+            ? _fixtureBaseFor("networks") + "networks.json"
+            : ""
         printErrors: false
         onLoaded: {
             root._rawNetworks = root._parseNdjson(mockNetworksFile.text(), root._parseNetworkObject);
@@ -1561,7 +1564,10 @@ Item {
 
     property FileView _mockVolumesFile: FileView {
         id: mockVolumesFile
-        preload: false
+        preload: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+        path: mode === "mock" && mockScenario !== "daemon-down" && mockScenario !== "permission-denied" && mockScenario !== "generic"
+            ? _fixtureBaseFor("volumes") + "volumes.json"
+            : ""
         printErrors: false
         onLoaded: {
             root._rawVolumes = root._parseNdjson(mockVolumesFile.text(), root._parseVolumeObject);

@@ -40,6 +40,9 @@ PanelWindow {
         Rectangle {
             anchors.fill: parent
             color: theme.background
+            radius: theme.radius
+            border.color: theme.border
+            border.width: 1
             z: -1
         }
 
@@ -155,7 +158,7 @@ PanelWindow {
                     dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Stacks"
-                    onCountChanged: { tabBar.setTabCount("Stacks", count) }
+                    onCountChanged: function(c) { tabBar.setTabCount("Stacks", c) }
                 }
                 ImagesTab {
                     id: imagesTab
@@ -163,7 +166,7 @@ PanelWindow {
                     dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Images"
-                    onCountChanged: { tabBar.setTabCount("Images", count) }
+                    onCountChanged: function(c) { tabBar.setTabCount("Images", c) }
                 }
                 ContainersTab {
                     id: containersTab
@@ -171,7 +174,7 @@ PanelWindow {
                     dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Containers"
-                    onCountChanged: { tabBar.setTabCount("Containers", count) }
+                    onCountChanged: function(c) { tabBar.setTabCount("Containers", c) }
                 }
                 NetworksTab {
                     id: networksTab
@@ -179,7 +182,7 @@ PanelWindow {
                     dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Networks"
-                    onCountChanged: { tabBar.setTabCount("Networks", count) }
+                    onCountChanged: function(c) { tabBar.setTabCount("Networks", c) }
                 }
                 VolumesTab {
                     id: volumesTab
@@ -187,7 +190,7 @@ PanelWindow {
                     dockerService: cardWindow.dockerService
                     anchors.fill: parent
                     visible: cardWindow._currentTabInternal === "Volumes"
-                    onCountChanged: { tabBar.setTabCount("Volumes", count) }
+                    onCountChanged: function(c) { tabBar.setTabCount("Volumes", c) }
                 }
             }
 

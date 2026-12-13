@@ -11,12 +11,40 @@ Item {
     readonly property string currentTab: "Stacks"
     property string _currentTabInternal: "Stacks"
     signal tabChanged(string tab)
-    readonly property var tabCounts: ({ Stacks: 0, Images: 0, Containers: 0, Networks: 0, Volumes: 0 })
+    property var tabCounts: (function() { return { Stacks: 0, Images: 0, Containers: 0, Networks: 0, Volumes: 0 }; })()
 
     readonly property var tabOrder: ["Stacks", "Images", "Containers", "Networks", "Volumes"]
 
-    property int tabHeight: root.theme.spacingXl * 5
-    property int spacing: root.theme.spacingXs
+    // Default theme values to avoid undefined during initial render
+    function _defaultTheme() {
+        return {
+            background: "#1e1e1e",
+            surface: "#1e1e1e",
+            border: "#333333",
+            foreground: "#ffffff",
+            muted: "#888888",
+            urgent: "#f85149",
+            startColor: "#2ea043",
+            stopColor: "#f85149",
+            accent: "#0078d4",
+            radius: 8,
+            spacingXs: 2,
+            spacingSm: 4,
+            spacingMd: 6,
+            spacingLg: 8,
+            spacingXl: 10,
+            fontFamily: "monospace",
+            fontSizeCaption: 10,
+            fontSizeBody: 12,
+            fontSizeTitle: 14
+        }
+    }
+
+    // Effective theme with fallback to defaults
+    readonly property var effectiveTheme: theme || _defaultTheme()
+
+    property int tabHeight: root.effectiveTheme.spacingXl * 5
+    property int spacing: root.effectiveTheme.spacingXs
 
     Row {
         id: tabRow
@@ -27,32 +55,56 @@ Item {
             model: root.tabOrder
             delegate: Rectangle {
                 id: tabBtn
-                radius: root.theme.radius
-                color: (root._currentTabInternal === modelData) ? root.theme.surface : "transparent"
-                border.color: (root._currentTabInternal === modelData) ? root.theme.accent : root.theme.border
-                border.width: (root._currentTabInternal === modelData) ? 2 : 1
+                readonly property bool active: root._currentTabInternal === modelData
+                radius: root.effectiveTheme.radius
+                color: active ? root.effectiveTheme.surface
+                     : tabMouse.hovered ? Qt.rgba(root.effectiveTheme.surface.r, root.effectiveTheme.surface.g, root.effectiveTheme.surface.b, 0.55)
+                     : "transparent"
+                border.width: 0
                 height: root.tabHeight
-                width: parent.width / root.tabOrder.length
-                layer.enabled: true
+                width: (parent.width - (root.tabOrder.length - 1) * root.spacing) / root.tabOrder.length
 
                 Column {
                     anchors.centerIn: parent
-                    spacing: root.theme.spacingXs
+                    spacing: root.effectiveTheme.spacingXs
 
                     Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
                         text: modelData
-                        font.family: root.theme.fontFamily
-                        font.pixelSize: root.theme.fontSizeCaption
-                        color: (root._currentTabInternal === modelData) ? root.theme.foreground : root.theme.muted
+                        font.family: root.effectiveTheme.fontFamily
+                        font.pixelSize: root.effectiveTheme.fontSizeCaption
+                        font.bold: tabBtn.active
+                        color: tabBtn.active ? root.effectiveTheme.foreground : root.effectiveTheme.muted
                         elide: Text.ElideRight
                     }
-                    Text {
-                        text: root.tabCounts[modelData] !== undefined ? String(root.tabCounts[modelData]) : "0"
-                        font.family: root.theme.fontFamily
-                        font.pixelSize: root.theme.fontSizeCaption
-                        color: (root._currentTabInternal === modelData) ? root.theme.accent : root.theme.muted
-                        elide: Text.ElideRight
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: countLabel.implicitWidth + root.effectiveTheme.spacingMd * 2
+                        height: countLabel.implicitHeight + root.effectiveTheme.spacingXs
+                        radius: height / 2
+                        color: tabBtn.active ? Qt.rgba(root.effectiveTheme.accent.r, root.effectiveTheme.accent.g, root.effectiveTheme.accent.b, 0.15) : root.effectiveTheme.surface
+
+                        Text {
+                            id: countLabel
+                            anchors.centerIn: parent
+                            text: root.tabCounts[modelData] !== undefined ? String(root.tabCounts[modelData]) : "0"
+                            font.family: root.effectiveTheme.fontFamily
+                            font.pixelSize: root.effectiveTheme.fontSizeCaption
+                            color: tabBtn.active ? root.effectiveTheme.foreground : root.effectiveTheme.muted
+                        }
                     }
+                }
+
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.leftMargin: root.effectiveTheme.spacingLg
+                    anchors.rightMargin: root.effectiveTheme.spacingLg
+                    anchors.bottom: parent.bottom
+                    height: root.effectiveTheme.spacingXs
+                    radius: height / 2
+                    color: root.effectiveTheme.accent
+                    visible: tabBtn.active
                 }
 
                 MouseArea {
@@ -74,9 +126,9 @@ Item {
                 Rectangle {
                     id: focusRing
                     anchors.fill: parent
-                    anchors.margins: -root.theme.spacingXs
-                    radius: root.theme.radius + root.theme.spacingXs
-                    border.color: (root._currentTabInternal === modelData && root._keyboardFocused) ? root.theme.accent : "transparent"
+                    anchors.margins: -root.effectiveTheme.spacingXs
+                    radius: root.effectiveTheme.radius + root.effectiveTheme.spacingXs
+                    border.color: (root._currentTabInternal === modelData && root._keyboardFocused) ? root.effectiveTheme.accent : "transparent"
                     border.width: 2
                     color: "transparent"
                 }
@@ -139,6 +191,11 @@ Item {
     }
 
     function setTabCount(tab, count) {
-        root.tabCounts[tab] = count
+        var newCounts = {}
+        for (var k in root.tabCounts) {
+            newCounts[k] = root.tabCounts[k]
+        }
+        newCounts[tab] = count
+        root.tabCounts = newCounts
     }
 }

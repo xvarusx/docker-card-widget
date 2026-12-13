@@ -75,30 +75,44 @@ Item {
     // Update model when dockerService becomes available or changes
     onDockerServiceChanged: updateModel()
 
-    Connections {
-        target: model
-        function onCountChanged() { root.rebuild() }
-    }
-
-    Column {
-        anchors.fill: parent
-        spacing: 0
-
-        SearchField {
-            id: search
-            theme: root.theme
-            width: parent.width
-            enabled: model.count > 0
-            placeholder: "Filter stacks…"
-            onQueryChanged: { root.query = search.query; root.rebuild() }
-            onEscapePressed: { search.textInputRef.focus = false }
+    // Reconnect to model's countChanged whenever model changes
+    function _connectModel() {
+        if (root._modelCountChangedHandler) {
+            try { model.countChanged.disconnect(root._modelCountChangedHandler) } catch (e) {}
         }
+        if (model) {
+            root._modelCountChangedHandler = function() { root.rebuild() }
+            model.countChanged.connect(root._modelCountChangedHandler)
+        }
+    }
+    property var _modelCountChangedHandler: null
+    onModelChanged: _connectModel()
+    Component.onDestruction: { if (root._modelCountChangedHandler && model) { try { model.countChanged.disconnect(root._modelCountChangedHandler) } catch (e) {} } }
 
-        Rectangle {
-            id: listBg
+    Item {
+        anchors.fill: parent
+
+        Column {
+            id: content
             anchors.fill: parent
-            color: effectiveTheme.background
-            layer.enabled: true
+            spacing: 0
+
+            SearchField {
+                id: search
+                theme: root.effectiveTheme
+                width: parent.width
+                enabled: model.count > 0
+                placeholder: "Filter stacks…"
+                onQueryChanged: { root.query = search.query; root.rebuild() }
+                onEscapePressed: { search.textInputRef.focus = false }
+            }
+
+            Rectangle {
+                id: listBg
+                width: parent.width
+                height: parent.height - search.height
+                color: effectiveTheme.background
+                layer.enabled: true
 
             // Click anywhere on the list background to focus the search field (FR-004, quickstart scenario 11).
             MouseArea {
@@ -111,25 +125,40 @@ Item {
                 anchors.fill: parent
                 model: filteredModel
                 delegate: ResourceRow {
-                    theme: root.theme
+                    theme: root.effectiveTheme
                     width: list.width
                     tab: "stacks"
                     readOnly: false
-                    resource: modelData
+                    resource: {
+                        return {
+                            name: name,
+                            runningCount: runningCount,
+                            serviceCount: serviceCount,
+                            state: model.state,
+                            configFiles: configFiles,
+                            fileAvailable: fileAvailable,
+                            nameValid: nameValid,
+                            startAllowed: startAllowed,
+                            stopAllowed: stopAllowed,
+                            pendingAction: pendingAction,
+                            actionError: actionError
+                        }
+                    }
                     onAction: function(action, targetId) {
                         if (action === "start") dockerService.startStack(targetId)
                         else if (action === "stop") dockerService.stopStack(targetId)
                     }
-                    rowHeight: effectiveTheme.spacingXl * 4
                 }
                 clip: true
-                spacing: effectiveTheme.spacingXs
+                spacing: 0
+                boundsBehavior: Flickable.StopAtBounds
             }
         }
+    }
 
         EmptyState {
             id: empty
-            theme: root.theme
+            theme: root.effectiveTheme
             anchors.fill: listBg
             tab: "stacks"
             query: root.query
@@ -139,7 +168,7 @@ Item {
 
         EmptyState {
             id: noMatch
-            theme: root.theme
+            theme: root.effectiveTheme
             anchors.fill: listBg
             tab: "stacks"
             query: root.query
@@ -147,5 +176,4 @@ Item {
             visible: (filteredModel.count === 0 && model.count > 0 && root.query.trim().length > 0)
         }
     }
-
 }

@@ -76,30 +76,43 @@ Item {
     onDockerServiceChanged: updateModel()
 
     // Watch the source model for changes.
-    Connections {
-        target: model
-        function onCountChanged() { root.rebuild() }
-    }
-
-    Column {
-        anchors.fill: parent
-        spacing: 0
-
-        SearchField {
-            id: search
-            theme: root.theme
-            width: parent.width
-            enabled: model.count > 0
-            placeholder: "Filter containers…"
-            onQueryChanged: { root.query = search.query; root.rebuild() }
-            onEscapePressed: { search.textInputRef.focus = false }
+    function _connectModel() {
+        if (root._modelCountChangedHandler) {
+            try { model.countChanged.disconnect(root._modelCountChangedHandler) } catch (e) {}
         }
+        if (model) {
+            root._modelCountChangedHandler = function() { root.rebuild() }
+            model.countChanged.connect(root._modelCountChangedHandler)
+        }
+    }
+    property var _modelCountChangedHandler: null
+    onModelChanged: _connectModel()
+    Component.onDestruction: { if (root._modelCountChangedHandler && model) { try { model.countChanged.disconnect(root._modelCountChangedHandler) } catch (e) {} } }
 
-        Rectangle {
-            id: listBg
+    Item {
+        anchors.fill: parent
+
+        Column {
+            id: content
             anchors.fill: parent
-            color: effectiveTheme.background
-            layer.enabled: true
+            spacing: 0
+
+            SearchField {
+                id: search
+                theme: root.effectiveTheme
+                width: parent.width
+                enabled: model.count > 0
+                placeholder: "Filter containers…"
+                onQueryChanged: { root.query = search.query; root.rebuild() }
+                onEscapePressed: { search.textInputRef.focus = false }
+            }
+
+            Rectangle {
+                id: listBg
+                width: parent.width
+                height: parent.height - search.height
+                color: effectiveTheme.background
+                layer.enabled: true
 
             // Click anywhere on the list background to focus the search field (FR-004, quickstart scenario 11).
             MouseArea {
@@ -112,25 +125,39 @@ Item {
                 anchors.fill: parent
                 model: filteredModel
                 delegate: ResourceRow {
-                    theme: root.theme
+                    theme: root.effectiveTheme
                     width: list.width
                     tab: "containers"
                     readOnly: false
-                    resource: modelData
+                    resource: {
+                        return {
+                            id: id,
+                            name: name,
+                            image: image,
+                            state: model.state,
+                            statusText: statusText,
+                            runningFor: runningFor,
+                            portsText: portsText,
+                            availableAction: availableAction,
+                            pendingAction: pendingAction,
+                            actionError: actionError
+                        }
+                    }
                     onAction: function(action, targetId) {
                         if (action === "start") dockerService.startContainer(targetId)
                         else if (action === "stop") dockerService.stopContainer(targetId)
                     }
-                    rowHeight: effectiveTheme.spacingXl * 4
                 }
                 clip: true
-                spacing: effectiveTheme.spacingXs
+                spacing: 0
+                boundsBehavior: Flickable.StopAtBounds
             }
         }
+    }
 
         EmptyState {
             id: empty
-            theme: root.theme
+            theme: root.effectiveTheme
             anchors.fill: listBg
             tab: "containers"
             query: root.query
@@ -140,7 +167,7 @@ Item {
 
         EmptyState {
             id: noMatch
-            theme: root.theme
+            theme: root.effectiveTheme
             anchors.fill: listBg
             tab: "containers"
             query: root.query
@@ -148,5 +175,4 @@ Item {
             visible: (filteredModel.count === 0 && model.count > 0 && root.query.trim().length > 0)
         }
     }
-
 }

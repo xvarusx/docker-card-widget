@@ -19,21 +19,53 @@ Item {
     signal escapePressed
     property var textInputRef: textInput
 
-    readonly property int implicitHeight: root.theme.spacingXl * 4
-    readonly property int implicitWidth: root.theme.spacingLg * 14
+    // Default theme values to avoid undefined during initial render
+    function _defaultTheme() {
+        return {
+            background: "#1e1e1e",
+            surface: "#1e1e1e",
+            border: "#333333",
+            foreground: "#ffffff",
+            muted: "#888888",
+            urgent: "#f85149",
+            startColor: "#2ea043",
+            stopColor: "#f85149",
+            accent: "#0078d4",
+            radius: 8,
+            spacingXs: 2,
+            spacingSm: 4,
+            spacingMd: 6,
+            spacingLg: 8,
+            spacingXl: 10,
+            fontFamily: "monospace",
+            fontSizeCaption: 10,
+            fontSizeBody: 12,
+            fontSizeTitle: 14
+        }
+    }
+
+    // Effective theme with fallback to defaults
+    readonly property var effectiveTheme: theme || _defaultTheme()
+
+    readonly property int implicitHeight: root.effectiveTheme.spacingXl * 4
+    readonly property int implicitWidth: root.effectiveTheme.spacingLg * 14
+    height: implicitHeight
+    clip: true
 
     TextInput {
         id: textInput
         anchors.fill: parent
+        anchors.leftMargin: root.effectiveTheme.spacingXl * 3
+        anchors.rightMargin: root.effectiveTheme.spacingMd
         text: root.query
         // placeholderText not supported in this Qt version; using display text overlay
         enabled: root.enabled
         focus: false // click-granted only
         selectByMouse: false
 
-        font.family: root.theme.fontFamily
-        font.pixelSize: root.theme.fontSizeBody
-        color: root.theme.foreground
+        font.family: root.effectiveTheme.fontFamily
+        font.pixelSize: root.effectiveTheme.fontSizeBody
+        color: root.effectiveTheme.foreground
 
         // Bidirectional query binding.
         onTextEdited: {
@@ -59,24 +91,48 @@ Item {
     Rectangle {
         id: inputBg
         anchors.fill: parent
-        radius: root.theme.radius
-        color: root.theme.surface
-        border.color: textInput.focus ? root.theme.accent : root.theme.border
+        radius: root.effectiveTheme.radius
+        color: root.effectiveTheme.surface
+        border.color: textInput.focus ? root.effectiveTheme.accent : root.effectiveTheme.border
         border.width: textInput.focus ? 2 : 1
         layer.enabled: true
+    }
+
+    Canvas {
+        id: searchIcon
+        width: root.effectiveTheme.spacingMd * 2
+        height: width
+        anchors.left: parent.left
+        anchors.leftMargin: root.effectiveTheme.spacingMd + root.effectiveTheme.spacingSm
+        anchors.verticalCenter: parent.verticalCenter
+        opacity: 0.8
+        onPaint: {
+            var ctx = getContext("2d")
+            ctx.reset()
+            ctx.strokeStyle = root.effectiveTheme.muted
+            ctx.lineWidth = 1.4
+            ctx.beginPath()
+            ctx.arc(width * 0.43, height * 0.43, width * 0.25, 0, Math.PI * 2)
+            ctx.stroke()
+            ctx.beginPath()
+            ctx.moveTo(width * 0.62, height * 0.62)
+            ctx.lineTo(width * 0.82, height * 0.82)
+            ctx.stroke()
+        }
+        Component.onCompleted: requestPaint()
     }
 
     Text {
         id: inputText
         anchors.fill: parent
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: root.theme.spacingSm
-        anchors.rightMargin: root.theme.spacingSm
-        text: textInput.displayText
-        font.family: root.theme.fontFamily
-        font.pixelSize: root.theme.fontSizeBody
-        color: textInput.focus ? root.theme.foreground : root.theme.muted
+        anchors.leftMargin: root.effectiveTheme.spacingXl * 3
+        anchors.rightMargin: root.effectiveTheme.spacingMd
+        text: textInput.displayText.length > 0 ? textInput.displayText : root.placeholder
+        font.family: root.effectiveTheme.fontFamily
+        font.pixelSize: root.effectiveTheme.fontSizeBody
+        color: textInput.displayText.length > 0 ? root.effectiveTheme.foreground : root.effectiveTheme.muted
         elide: Text.ElideRight
+        verticalAlignment: Text.AlignVCenter
     }
 
     // Click grants focus to the search field (click-granted focus, FR-004).

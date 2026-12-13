@@ -13,6 +13,34 @@ Item {
     property string query: ""
     property int visibleCount: 0
 
+    // Default theme values to avoid undefined during initial render
+    function _defaultTheme() {
+        return {
+            background: "#1e1e1e",
+            surface: "#1e1e1e",
+            border: "#333333",
+            foreground: "#ffffff",
+            muted: "#888888",
+            urgent: "#f85149",
+            startColor: "#2ea043",
+            stopColor: "#f85149",
+            accent: "#0078d4",
+            radius: 8,
+            spacingXs: 2,
+            spacingSm: 4,
+            spacingMd: 6,
+            spacingLg: 8,
+            spacingXl: 10,
+            fontFamily: "monospace",
+            fontSizeCaption: 10,
+            fontSizeBody: 12,
+            fontSizeTitle: 14
+        }
+    }
+
+    // Effective theme with fallback to defaults
+    readonly property var effectiveTheme: theme || _defaultTheme()
+
     readonly property bool empty: visibleCount === 0
     readonly property bool filtered: query.length > 0
     readonly property bool show: empty
@@ -40,16 +68,16 @@ Item {
 
     readonly property string displayText: filtered ? noMatchLabel : emptyLabel
 
-    implicitWidth: root.theme.spacingLg * 12
-    implicitHeight: root.theme.spacingLg * 6
+    implicitWidth: root.effectiveTheme.spacingLg * 12
+    implicitHeight: root.effectiveTheme.spacingLg * 6
 
     Text {
         id: emptyText
         text: root.displayText
         elide: Text.ElideRight
-        font.family: root.theme.fontFamily
-        font.pixelSize: root.theme.fontSizeBody
-        color: root.theme.muted
+        font.family: root.effectiveTheme.fontFamily
+        font.pixelSize: root.effectiveTheme.fontSizeBody
+        color: root.effectiveTheme.muted
         anchors.centerIn: parent
         visible: root.show
     }
